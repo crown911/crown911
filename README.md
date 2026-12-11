@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="./video.gif" width="100%" />
+</div>
+
 ## Hi there 👋
 
 <!--

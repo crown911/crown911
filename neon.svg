@@ -1,38 +1,187 @@
-<svg fill="none" viewBox="0 0 800 100" width="800" height="100" xmlns="http://w3.org">
-  <foreignObject width="100%" height="100%">
-    <div xmlns="http://w3.org">
-      <style>
-        .container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 100px;
-          font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-        .neon-text {
-          font-size: 32px;
-          font-weight: 700;
-          letter-spacing: 3px;
-          color: #ffffff;
-          text-shadow:
-            0 0 5px #ffffff,
-            0 0 12px #ff007f,
-            0 0 25px #9d4edd,
-            0 0 45px #9d4edd;
-          animation: flicker 3s infinite alternate;
-        }
-        @keyframes flicker {
-          0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-            opacity: 1;
-          }
-          20%, 24%, 55% {
-            opacity: 0.75;
-          }
-        }
-      </style>
-      <div class="container">
-        <div class="neon-text">Hi, I'm crown</div>
-      </div>
-    </div>
-  </foreignObject>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="850" height="130"
+     viewBox="0 0 850 130"
+     fill="none">
+
+  <defs>
+    <linearGradient id="neon" x1="180" y1="0" x2="680" y2="0">
+      <stop offset="0%" stop-color="#B44AFF"/>
+      <stop offset="45%" stop-color="#FFB7F5"/>
+      <stop offset="100%" stop-color="#FF3CAC"/>
+    </linearGradient>
+
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#55E7FF"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+
+    <filter id="pinkGlow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur1"/>
+      <feGaussianBlur stdDeviation="8" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="cyanGlow" x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="textClip">
+      <rect x="150" y="0" width="550" height="100"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sign {
+      animation: flicker 7s infinite;
+    }
+
+    .glow {
+      animation: glow 7s infinite;
+    }
+
+    .cyan-line {
+      animation: cyanFlicker 5s infinite;
+    }
+
+    .scan {
+      animation: scan 5s linear infinite;
+    }
+
+    .glitch {
+      animation: glitch 8s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 18%, 20%, 22%, 24%, 53%, 55%, 100% { opacity: 1; }
+      19%, 21% { opacity: .35; }
+      54% { opacity: .65; }
+      72% { opacity: .9; }
+      73% { opacity: .45; }
+      74% { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 18%, 20%, 22%, 24%, 53%, 55%, 100% { opacity: 1; }
+      19%, 21% { opacity: .2; }
+      54% { opacity: .4; }
+      73% { opacity: .3; }
+    }
+
+    @keyframes cyanFlicker {
+      0%, 90%, 100% { opacity: .9; }
+      91% { opacity: .2; }
+      92% { opacity: .8; }
+      94% { opacity: .4; }
+      95% { opacity: 1; }
+    }
+
+    @keyframes scan {
+      from { transform: translateX(-600px); }
+      to { transform: translateX(600px); }
+    }
+
+    @keyframes glitch {
+      0%, 96%, 97%, 100% { transform: translateX(0); }
+      96.2% { transform: translateX(-3px); }
+      96.5% { transform: translateX(3px); }
+      96.8% { transform: translateX(-1px); }
+    }
+  </style>
+
+  <!-- Ambient neon -->
+  <ellipse cx="425" cy="58" rx="245" ry="25"
+           fill="#C026D3" opacity=".12"/>
+
+  <!-- Side decorations -->
+  <g opacity=".8">
+    <path d="M25 47 H160 L180 27 H220"
+          stroke="#A855F7" stroke-width="1"/>
+    <path d="M25 54 H125"
+          stroke="#EC4899" stroke-width="1" opacity=".5"/>
+
+    <path d="M630 27 H670 L690 47 H825"
+          stroke="#EC4899" stroke-width="1"/>
+    <path d="M725 54 H825"
+          stroke="#A855F7" stroke-width="1" opacity=".5"/>
+  </g>
+
+  <!-- Quote above the nickname -->
+  <text x="425" y="15"
+        text-anchor="middle"
+        font-family="monospace"
+        font-size="18"
+        letter-spacing="3"
+        fill="#D9B4FF"
+        opacity=".8">
+    You look lonely. I can fix that
+  </text>
+
+  <!-- Main neon glow -->
+  <g class="glow" filter="url(#pinkGlow)">
+    <text x="425" y="70"
+          text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="48"
+          font-weight="bold"
+          letter-spacing="13"
+          fill="#FF3CAC"
+          opacity=".8">CROWN911</text>
+  </g>
+
+  <!-- Main sign -->
+  <g class="sign glitch">
+    <text x="425" y="70"
+          text-anchor="middle"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="48"
+          font-weight="bold"
+          letter-spacing="13"
+          fill="url(#neon)"
+          filter="url(#pinkGlow)">CROWN911</text>
+  </g>
+
+  <!-- Cyan accents -->
+  <g class="cyan-line" filter="url(#cyanGlow)">
+    <path d="M290 88 H390"
+          stroke="#55E7FF" stroke-width="1.5"/>
+    <path d="M460 88 H560"
+          stroke="#55E7FF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Scanning light -->
+  <g clip-path="url(#textClip)" opacity=".25">
+    <rect class="scan"
+          x="150" y="15"
+          width="35" height="80"
+          fill="url(#cyan)"/>
+  </g>
+
+  <!-- Particles -->
+  <circle cx="120" cy="34" r="2" fill="#FF3CAC">
+    <animate attributeName="opacity"
+             values=".2;1;.2" dur="2s"
+             repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="730" cy="85" r="2" fill="#55E7FF">
+    <animate attributeName="opacity"
+             values="1;.2;1" dur="3s"
+             repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M205 78 L211 72 L217 78 L211 84 Z"
+        stroke="#D8B4FE" stroke-width="1"/>
+
+  <path d="M633 78 L639 72 L645 78 L639 84 Z"
+        stroke="#FF3CAC" stroke-width="1"/>
+
 </svg>

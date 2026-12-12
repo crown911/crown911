@@ -174,7 +174,7 @@
   <text x="425" y="15"
         text-anchor="middle"
         font-family="'Monaspace Argon', monospace"
-        font-size="18"
+        font-size="14"
         letter-spacing="3"
         fill="#D9B4FF"
         opacity=".8">
@@ -193,9 +193,6 @@
         <tspan class="letter l3">O</tspan>
         <tspan class="letter l4">W</tspan>
         <tspan class="letter l5">N</tspan>
-        <tspan class="letter l6">9</tspan>
-        <tspan class="letter l7">1</tspan>
-        <tspan class="letter l8">1</tspan>
       </text>
     </g>
 

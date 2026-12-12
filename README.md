@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./video.webp" width="100%" />
+  <img src="./banner.webp" width="100%" />
 </div>
 
 ## Hi there 👋

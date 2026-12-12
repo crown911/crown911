@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./banner.webp" width="100%" />
+  <img src="./video-ezgif.com-video-to-webp-converter.webp" width="100%" />
 </div>
 
 ## Hi there 👋
